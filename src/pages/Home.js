@@ -5,7 +5,7 @@ const heroImage =
 
 export default function Home() {
   return (
-    <section className="intro">
+    <section id="home" className="intro">
       {/* Hero image as an <img> so we can control object-position precisely */}
       <img src={heroImage} alt="Coffee" className="intro-bg" />
 

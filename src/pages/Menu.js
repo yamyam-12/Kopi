@@ -30,7 +30,7 @@ const menuData = [
 
 export default function Menu() {
   return (
-    <section className="menu">
+    <section id="menu" className="menu">
       <h2>Menu</h2>
       <div className="menu-items">
         {menuData.map((item) => (

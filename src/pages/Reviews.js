@@ -13,7 +13,7 @@ export default function Reviews() {
   };
 
   return (
-    <section className="reviews">
+    <section id="reviews" className="reviews">
       <h2>Customer Reviews</h2>
       <div id="reviews-list">
         {reviews.length === 0 ? (

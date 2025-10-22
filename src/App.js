@@ -1,9 +1,9 @@
-import React from "react";
-import { Routes, Route } from "react-router-dom";
+import React, { useState } from "react";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import CartPanel from "./components/CartPanel";
 import Notification from "./components/Notification";
+import { notificationMessage } from "./cartLogic";
 import "./style.css";
 
 
@@ -15,19 +15,26 @@ import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
 
 function App() {
+  const [showNotFound, setShowNotFound] = useState(false);
+
   return (
     <>
       <Header />
       <main>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/menu" element={<Menu />} />
-          <Route path="/reviews" element={<Reviews />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+        {/* Render all sections sequentially to form a single-page app */}
+        <Home />
+        {/* pass setter so About can open the Terms & Policy (NotFound) modal */}
+        <About setShowNotFound={setShowNotFound} />
+        <Menu />
+        <Reviews />
+        <Contact />
       </main>
+      {/* Render NotFound only when requested (as a modal overlay) */}
+      {showNotFound && <NotFound onClose={() => {
+        setShowNotFound(false);
+        // Clear any notifications when closing
+        notificationMessage.text = "";
+      }} />}
       <CartPanel />
       <Notification />
       <Footer />

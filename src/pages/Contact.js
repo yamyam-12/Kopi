@@ -25,7 +25,7 @@ Guests: ${form.guests}`);
   };
 
   return (
-    <section className="reservations">
+    <section id="contact" className="reservations">
       <h2>Table Reservations</h2>
       <form id="reservation-form" onSubmit={handleSubmit}>
         <input
